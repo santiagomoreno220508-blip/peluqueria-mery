@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peluquería Mery</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Bell+MT&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --violeta-oscuro: rgb(84, 73, 118);
+      --violeta-medio: rgb(104, 96, 160);
+      --violeta-claro: rgb(168, 171, 213);
+      --azul-oscuro: rgb(3, 25, 45);
+      --fondo-claro: rgb(233, 228, 245);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Bell MT', serif;
+      background-color: var(--fondo-claro);
+      color: var(--azul-oscuro);
+    }
+
+    header {
+      background-color: var(--violeta-oscuro);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-family: 'Bodoni MT', serif;
+      font-style: italic;
+      font-size: 3rem;
+    }
+
+    nav {
+      background-color: var(--violeta-medio);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--violeta-claro);
+    }
+
+    .hero {
+      background: linear-gradient(to right, var(--violeta-oscuro), var(--violeta-medio));
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 2.5rem;
+      font-family: 'Bodoni MT', serif;
+      margin: 0;
+    }
+
+    .beneficios {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, var(--violeta-medio), var(--violeta-claro));
+      background-attachment: fixed;
+      border-top: 3px solid var(--violeta-oscuro);
+      border-bottom: 3px solid var(--violeta-oscuro);
+    }
+
+    .beneficios div {
+      background-color: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      border-radius: 15px;
+      padding: 1.8rem;
+      width: 280px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .beneficios div:hover {
+      transform: scale(1.05);
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .beneficios h3 {
+      color: white;
+      font-family: 'Bodoni MT', serif;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    .beneficios p {
+      color: white;
+      font-size: 1rem;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-family: 'Bodoni MT', serif;
+      font-style: italic;
+      color: var(--violeta-oscuro);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background-color: white;
+      border: 2px solid var(--violeta-claro);
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 2px solid var(--violeta-claro);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      color: var(--violeta-oscuro);
+      font-family: 'Bodoni MT', serif;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--violeta-medio);
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .contacto {
+      background-color: var(--violeta-claro);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 3px solid var(--violeta-oscuro);
+    }
+
+    .contacto h2 {
+      font-family: 'Bodoni MT', serif;
+      font-style: italic;
+      color: var(--violeta-oscuro);
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contacto p {
+      font-size: 1.2rem;
+      color: var(--violeta-oscuro);
+      margin: 0.5rem 0;
+    }
+
+    .qr-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .qr-item {
+      text-align: center;
+      background-color: white;
+      padding: 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--violeta-oscuro);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .qr-item:hover {
+      transform: scale(1.05);
+    }
+
+    .qr-item img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-item span {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: bold;
+      color: var(--violeta-oscuro);
+    }
+
+    .contacto .info {
+      font-size: 1.2rem;
+      color: var(--violeta-oscuro);
+      margin-top: 2rem;
+      font-style: italic;
+    }
+
+    footer {
+      background-color: var(--violeta-oscuro);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    Peluquería Mery
+  </header>
+
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section class="hero">
+    <p>Tú Belleza; Nuestro Compromiso</p>
+  </section>
+
+  <section class="beneficios">
+    <div>
+      <h3>✨ Calidad Profesional</h3>
+      <p>Garantizamos tus resultados.</p>
+    </div>
+    <div>
+      <h3>💜 Atención Personalizada</h3>
+      <p>Nos adaptamos a tu estilo y cabello.</p>
+    </div>
+    <div>
+      <h3>✂️ Experiencia y Pasión</h3>
+      <p>Más de 10 años de experiencia.</p>
+    </div>
+  </section>
+
+  <section id="servicios" class="section">
+    <h2>Nuestros Servicios</h2>
+    <div class="services">
+      <div class="card">
+        <img src="imagenes/corte.png" alt="Corte de cabello">
+        <div class="card-content">
+          <h3>Cortes de Cabello</h3>
+          <p>Estilos modernos y personalizados para todas las edades.</p>
+          <div class="price">Desde $11.000 hasta $12.000</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/tinte.png" alt="Tintes y coloración">
+        <div class="card-content">
+          <h3>Tintes y Coloración</h3>
+          <p>Tintes de cabello de la mejor calidad.</p>
+          <div class="price">
+            Sin decoloración: $60.000 – $80.000<br>
+            Con decoloración: $130.000
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/tratamiento.png" alt="Cepillados y tratamientos capilares">
+        <div class="card-content">
+          <h3>Cepillados y Tratamientos Capilares</h3>
+          <p>Fortalece tu cabello con nuestros productos.</p>
+          <div class="price">Desde $18.000 hasta $25.000</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="imagenes/unias.png" alt="Decoración de uñas">
+        <div class="card-content">
+          <h3>Decoración de Uñas</h3>
+          <p>Decora tus uñas con diseños personalizables.</p>
+          <div class="price">
+            Tradicionales: $15.000<br>
+            Poligel: $90.000
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <h2>Contáctanos</h2>
+
+    <p><strong>📞 312 4569478</strong></p>
+    <p>✉️ peluqueriamerybogotagmail.com</p>
+
+    <div class="qr-container">
+      <div class="qr-item">
+        <img src="qr_facebook.png" alt="QR Facebook">
+        <span>Facebook</span>
+      </div>
+      <div class="qr-item">
+        <img src="qr_tiktok.png" alt="QR TikTok">
+        <span>TikTok</span>
+      </div>
+    </div>
+
+    <p class="info">Tú Belleza; Nuestro Compromiso</p>
+  </section>
+
+  <footer>
+    © 2025 Peluquería Mery — Todos los derechos reservados.
+  </footer>
+</body>
+</html>
